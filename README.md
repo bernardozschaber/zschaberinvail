@@ -1,42 +1,34 @@
-# Work and Travel BR
+# zschaberinvail
 
-Guias e análises independentes para quem vai fazer **Work and Travel (J-1) nos EUA**, escritos por quem fez o programa.
+O **Work and Travel (J-1) nos EUA** em seis fases, por quem está fazendo o programa.
 
-> Projeto independente. Não é afiliado a nenhuma agência, sponsor ou órgão do governo. As informações não substituem as orientações oficiais do seu sponsor.
+**No ar:** https://bernardozschaber.me/zschaberinvail/ · **Instagram:** [@zschaberinvail](https://www.instagram.com/zschaberinvail/)
 
-## Conteúdo
+- **Mapa de vagas em ASCII:** clique num estado e veja os empregadores de quatro invernos, com salário, datas e moradia. Cada vaga é um cartão-postal em pixel com o logo do lugar no selo
+- **Seis fases com missões:** marque o que já fez e ganhe o carimbo. O progresso fica só no seu navegador
+- **Guias curtos:** cada documento em 10 segundos, com os detalhes em dobras
 
-### Guias (`content/guias/`)
-| Guia | Para quê |
-|---|---|
-| [Checklist completo](content/guias/00-checklist-completo.md) | O processo inteiro, na ordem certa |
-| [DS-2019](content/guias/ds-2019.md) | Como ler e conferir o documento do sponsor |
-| [I-901 (SEVIS)](content/guias/i-901-sevis.md) | Como pagar a taxa SEVIS |
-| [Visto J-1 / DS-160](content/guias/visto-j1-ds160.md) | Formulário, taxas e entrevista |
-| [Placement Agreement](content/guias/placement-agreement.md) | O que olhar antes de assinar com o empregador |
-| [I-94](content/guias/i-94.md) | Registro de entrada nos EUA |
-| [SSN](content/guias/ssn.md) | Social Security Number |
-| [Impostos](content/guias/impostos.md) | W-4, paycheck, W-2 e declaração |
+> Projeto independente. A Fase 0 tem um link de indicação, identificado como tal. As informações não substituem as orientações oficiais do seu sponsor.
 
-### Análises (`content/analises/`)
-| Análise | Para quê |
-|---|---|
-| [Vagas 2024/25 e 2025/26](content/analises/vagas-2024-2026.md) | Salários, moradia, estados e ranking de empregadores por saldo líquido |
-
-## Rodando o site
+## Rodando
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # build de produção
+npm run dev          # http://localhost:3000
+npm run build:pages  # site estático em out/, para /zschaberinvail
 ```
 
-Next.js (App Router). Os guias e análises em `content/` viram páginas automaticamente.
+Cada push na `main` publica o site pelo GitHub Actions.
 
-- `src/components/AsciiGlobe.tsx`: globo em ASCII (canvas), com d3-geo e world-atlas
-- `src/data/cidades.ts`: cidades marcadas no globo (adicione novas aqui)
-- `src/app/globals.css`: tokens de cor e tipografia (fern green `#4F7942`, família Geist)
+## Onde fica cada coisa
 
-## Próximos passos
-- Mais cidades no globo
-- Busca e assistente (RAG) apoiados neste conteúdo, sempre citando a fonte
+| Caminho | O quê |
+|---|---|
+| `content/fases/` | As fases. Missão: `- [ ] Título :: detalhe` |
+| `content/guias/`, `content/analises/` | Guias e análise de vagas. `rapido` no topo é o resumo de 10 segundos |
+| `src/data/vagas.ts` | Vagas por temporada, só fatos das listas |
+| `src/data/marcas.ts` | Logo e cenário de cada empregador |
+| `src/lib/cenas.ts` | Os cartões-postais, desenhados em código |
+| `src/components/AsciiUSMap.tsx` | O mapa |
+
+Os logos em `public/logos/` são marcas das respectivas empresas e só identificam o local de trabalho.
