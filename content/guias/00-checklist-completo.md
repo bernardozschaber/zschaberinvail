@@ -2,6 +2,10 @@
 titulo: Checklist completo do Work and Travel
 resumo: Tudo o que você precisa, na ordem certa — da escolha da vaga até a volta para o Brasil.
 temporada: inverno 2026/27
+rapido:
+  - "Nove etapas, da matrícula na faculdade à declaração de impostos"
+  - "Agência ajuda no Brasil, sponsor responde por você nos EUA"
+  - "O erro mais caro: não fazer o check-in com o sponsor no prazo"
 atualizado: 2026-12
 ---
 

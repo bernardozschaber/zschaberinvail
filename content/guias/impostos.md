@@ -1,6 +1,10 @@
 ---
 titulo: Guia de impostos (W-4, paycheck, W-2 e declaração)
 resumo: O que é descontado do seu salário, o que não deveria ser, e como declarar na volta.
+rapido:
+  - "Imposto de renda federal, sim. Social Security e Medicare, não"
+  - "Inverno cruza dois anos: dois W-2 e duas declarações"
+  - "Prazo da declaração: 15 de abril"
 atualizado: 2026-12
 ---
 

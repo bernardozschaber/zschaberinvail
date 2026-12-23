@@ -1,6 +1,10 @@
 ---
 titulo: Guia do visto J-1 (DS-160 e entrevista)
 resumo: Do formulário DS-160 até a entrevista no consulado — documentos, taxas e dicas.
+rapido:
+  - "Ordem: DS-2019, I-901, DS-160, taxa, CASV, entrevista"
+  - "Na entrevista, respostas curtas, verdadeiras e com motivo para voltar"
+  - "Passagem só depois do visto aprovado"
 atualizado: 2026-12
 ---
 

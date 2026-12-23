@@ -1,6 +1,10 @@
 ---
 titulo: Guia do I-901 (taxa SEVIS)
 resumo: Como pagar a taxa SEVIS do J-1 Work and Travel, quanto custa e o que guardar.
+rapido:
+  - "US$ 35, pagos só no fmjfee.com"
+  - "Tenha o DS-2019 na mão: os dados saem dele"
+  - "Pague pelo menos 3 dias úteis antes da entrevista"
 atualizado: 2026-12
 ---
 

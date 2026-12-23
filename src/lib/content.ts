@@ -7,6 +7,8 @@ export type Doc = {
   titulo: string;
   resumo: string;
   atualizado?: string;
+  /** o guia em três frases */
+  rapido: string[];
   body: string;
 };
 
@@ -31,6 +33,7 @@ export function readDoc(colecao: Colecao, slug: string): Doc {
     titulo: String(data.titulo ?? slug),
     resumo: String(data.resumo ?? ""),
     atualizado: data.atualizado ? String(data.atualizado) : undefined,
+    rapido: (data.rapido as string[]) ?? [],
     body: content,
   };
 }

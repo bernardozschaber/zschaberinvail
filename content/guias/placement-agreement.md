@@ -1,6 +1,10 @@
 ---
 titulo: Guia do Placement Agreement (job offer)
 resumo: Como ler o contrato com o empregador antes de assinar — salário, horas, moradia e as letras miúdas.
+rapido:
+  - "32h por semana é média esperada, não garantia"
+  - "Só vale depois que o sponsor aprova"
+  - "Pergunte da moradia antes de assinar"
 atualizado: 2026-12
 ---
 

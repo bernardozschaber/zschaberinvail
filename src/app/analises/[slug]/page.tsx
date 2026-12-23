@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/analises/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doc = readDoc("analises", slug);
-  return { title: `${doc.titulo} · Work and Travel BR`, description: doc.resumo };
+  return { title: `${doc.titulo} · zschaberinvail`, description: doc.resumo };
 }
 
 export default async function Page({ params }: PageProps<"/analises/[slug]">) {

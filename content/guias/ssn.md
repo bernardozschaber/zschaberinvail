@@ -1,6 +1,10 @@
 ---
 titulo: Guia do SSN (Social Security Number)
 resumo: Como tirar o Social Security Number no J-1 — quando pedir, documentos, prazo e o que fazer enquanto não chega.
+rapido:
+  - "Peça só depois do check-in com o sponsor. Uns 10 dias costumam bastar"
+  - "É grátis e vale para a vida toda"
+  - "Dá para trabalhar enquanto o cartão não chega"
 atualizado: 2026-12
 ---
 
