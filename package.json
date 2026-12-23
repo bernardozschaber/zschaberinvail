@@ -1,10 +1,11 @@
 {
-  "name": "work-and-travel-br",
+  "name": "zschaberinvail",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "PAGES=1 next build",
     "start": "next start",
     "lint": "eslint"
   },
@@ -19,6 +20,7 @@
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1",
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {

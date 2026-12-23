@@ -29,7 +29,9 @@ export default function PixelReveal({
   return (
     <Tag className={className} aria-label={text}>
       {text.split(" ").map((word, w, words) => {
-        const offset = words.slice(0, w).reduce((s, x) => s + Array.from(x).length + 1, 0);
+        const offset = words
+          .slice(0, w)
+          .reduce((s, x) => s + Array.from(x).length + 1, 0);
         return (
           <Fragment key={w}>
             <span className="px-word" aria-hidden="true">
@@ -37,7 +39,9 @@ export default function PixelReveal({
                 <span
                   key={i}
                   className="px-char"
-                  style={{ animationDelay: `${Math.round(delay + order(offset + i) * duration)}ms` }}
+                  style={{
+                    animationDelay: `${Math.round(delay + order(offset + i) * duration)}ms`,
+                  }}
                 >
                   {c}
                 </span>

@@ -35,8 +35,13 @@ function buildMask(): Mask {
     .scale(MW / (2 * Math.PI))
     .translate([MW / 2, MH / 2]);
   const path = geoPath(projection, g);
-  const topo = countries110 as unknown as Topology<{ countries: GeometryCollection }>;
-  const fc = feature(topo, topo.objects.countries) as unknown as FeatureCollection;
+  const topo = countries110 as unknown as Topology<{
+    countries: GeometryCollection;
+  }>;
+  const fc = feature(
+    topo,
+    topo.objects.countries,
+  ) as unknown as FeatureCollection;
   for (const f of fc.features) {
     g.beginPath();
     path(f);
@@ -79,7 +84,8 @@ function stepSpring(s: Spring, dt: number) {
 }
 
 const RAD = Math.PI / 180;
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeInOut = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 type Props = { cidades?: Cidade[] };
 
@@ -95,7 +101,9 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
     const wrap = wrapRef.current!;
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const mask = buildMask();
 
@@ -222,8 +230,10 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
       const step = 8;
       if (e.key === "ArrowLeft") lam.target -= step;
       else if (e.key === "ArrowRight") lam.target += step;
-      else if (e.key === "ArrowUp") phi.target = Math.min(75, phi.target + step);
-      else if (e.key === "ArrowDown") phi.target = Math.max(-70, phi.target - step);
+      else if (e.key === "ArrowUp")
+        phi.target = Math.min(75, phi.target + step);
+      else if (e.key === "ArrowDown")
+        phi.target = Math.max(-70, phi.target - step);
       else if (e.key === "Home") {
         lam.target = CASA.lon;
         phi.target = CASA.lat;
@@ -235,7 +245,9 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
     canvas.addEventListener("keydown", onKey);
 
     let visible = true;
-    const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting));
+    const io = new IntersectionObserver(
+      ([en]) => (visible = en.isIntersecting),
+    );
     io.observe(canvas);
 
     const ro = new ResizeObserver(() => layout());
@@ -250,8 +262,12 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
       const dl = (lon - l0) * RAD;
       const pr = p0 * RAD;
       const X = Math.cos(la) * Math.sin(dl);
-      const Y = Math.cos(pr) * Math.sin(la) - Math.sin(pr) * Math.cos(la) * Math.cos(dl);
-      const Z = Math.sin(pr) * Math.sin(la) + Math.cos(pr) * Math.cos(la) * Math.cos(dl);
+      const Y =
+        Math.cos(pr) * Math.sin(la) -
+        Math.sin(pr) * Math.cos(la) * Math.cos(dl);
+      const Z =
+        Math.sin(pr) * Math.sin(la) +
+        Math.cos(pr) * Math.cos(la) * Math.cos(dl);
       return { X, Y, Z };
     }
 
@@ -296,7 +312,9 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
 
       /* sobreposições (rota) por célula */
       const overlay = new Map<number, string>();
-      const arcP = reduce ? 1 : easeInOut(Math.min(1, Math.max(0, (t - T_ARC) / ARC_DUR)));
+      const arcP = reduce
+        ? 1
+        : easeInOut(Math.min(1, Math.max(0, (t - T_ARC) / ARC_DUR)));
       if (arcP > 0) {
         for (const pts of routes) {
           const n = Math.floor(arcP * (pts.length - 1));
@@ -353,7 +371,9 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
 
           if (cls === 0) {
             const gLat = Math.abs(((lat % 15) + 15) % 15) < 1.1;
-            const gLon = Math.abs(((((lon + 180) % 15) + 15) % 15)) < 1.1 * (1 / Math.max(0.2, Math.cos(lat * RAD)));
+            const gLon =
+              Math.abs((((lon + 180) % 15) + 15) % 15) <
+              1.1 * (1 / Math.max(0.2, Math.cos(lat * RAD)));
             if (rho2 > 0.955) {
               ctx.fillStyle = LIMB;
               ctx.fillText("·", px, py);
@@ -369,11 +389,33 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
           if (cls === 2) {
             /* EUA: massa densa em verde, com o contorno mais leve */
             ctx.fillStyle = edge ? FERN_LIGHT : FERN;
-            ctx.fillText(edge ? "@" : RAMP_US[Math.min(RAMP_US.length - 1, Math.floor(light * RAMP_US.length))], px, py);
+            ctx.fillText(
+              edge
+                ? "@"
+                : RAMP_US[
+                    Math.min(
+                      RAMP_US.length - 1,
+                      Math.floor(light * RAMP_US.length),
+                    )
+                  ],
+              px,
+              py,
+            );
           } else {
             /* resto do mundo: textura leve em preto, contorno marcado */
             ctx.fillStyle = INK;
-            ctx.fillText(edge ? "%" : RAMP_WORLD[Math.min(RAMP_WORLD.length - 1, Math.floor(light * RAMP_WORLD.length))], px, py);
+            ctx.fillText(
+              edge
+                ? "%"
+                : RAMP_WORLD[
+                    Math.min(
+                      RAMP_WORLD.length - 1,
+                      Math.floor(light * RAMP_WORLD.length),
+                    )
+                  ],
+              px,
+              py,
+            );
           }
         }
       }
@@ -400,7 +442,8 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
         }
         if (el) {
           /* rótulo à esquerda do ponto (sobre o Pacífico); sem espaço, vai para a direita */
-          const lw = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
+          const lw =
+            (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
           const side = sx - lw - 20 < 0 ? "right" : "left";
           if (el.dataset.side !== side) el.dataset.side = side;
           el.style.transform = `translate(${sx}px, ${sy}px)`;
@@ -427,7 +470,9 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
     }
 
     let cancelled = false;
-    (document.fonts?.load(`500 11px ${fontFamily}`) ?? Promise.resolve()).finally(() => {
+    (
+      document.fonts?.load(`500 11px ${fontFamily}`) ?? Promise.resolve()
+    ).finally(() => {
       if (cancelled) return;
       layout();
       ro.observe(wrap);
@@ -493,7 +538,7 @@ export default function AsciiGlobe({ cidades = CIDADES }: Props) {
       </div>
       <figcaption className="globe__caption">
         <span ref={readoutRef} className="globe__readout">
-          19.9°S  43.9°O
+          19.9°S 43.9°O
         </span>
         <span className="globe__hint">Arraste para girar</span>
       </figcaption>
