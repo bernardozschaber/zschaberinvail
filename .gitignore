@@ -44,3 +44,6 @@ next-env.d.ts
 *.xlsx
 *.xls
 font.png
+
+# listas de vagas de agências: fonte de dados, nunca publicar
+*.pdf
